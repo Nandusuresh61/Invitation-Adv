@@ -8,8 +8,6 @@ import {
   Share2,
   Check,
   Sparkles,
-  Menu,
-  X,
   ExternalLink,
   Copy,
   ArrowUp
@@ -97,7 +95,6 @@ function RevealOnScroll({
 
 export default function App() {
   const [timeLeft, setTimeLeft] = useState(computeTimeLeft);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [mounted, setMounted] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -209,7 +206,6 @@ export default function App() {
   };
 
   const scrollToSection = (id) => {
-    setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -290,46 +286,15 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex md:hidden items-center justify-center rounded-lg p-2 text-[#0F1F38] hover:bg-[#0F1F38]/5"
-            aria-label="Toggle navigation menu"
+            onClick={handleDownloadIcs}
+            className="inline-flex md:hidden items-center gap-1.5 rounded-full bg-[#0F1F38] px-4 py-2 text-xs font-semibold text-[#FAF7F0] shadow-sm transition-all hover:bg-[#1B3154] active:scale-95"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <Calendar className="h-3.5 w-3.5 text-[#E3C178]" />
+            Save Date
           </button>
         </div>
-
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="kp-tab-in md:hidden border-t border-[#B8924A]/20 bg-[#FAF7F0] px-4 py-3 space-y-2">
-            {[
-              { id: "invitation", label: "Invitation" },
-              { id: "venue", label: "Venue & Directions" },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-[#0F1F38] hover:bg-[#0F1F38]/5"
-              >
-                {item.label}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleDownloadIcs();
-              }}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F1F38] px-4 py-2.5 text-sm font-semibold text-[#FAF7F0]"
-            >
-              <Calendar className="h-4 w-4 text-[#E3C178]" />
-              Add to Calendar (.ics)
-            </button>
-          </div>
-        )}
       </header>
 
       {/* Hero Invitation Section */}
